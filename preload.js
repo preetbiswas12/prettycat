@@ -89,6 +89,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
   catNamePromptShown: () => ipcRenderer.invoke("cat-name-prompt-shown"),
   taskCompleteSoundVolumeGet: () => ipcRenderer.invoke("task-complete-sound-volume-get"),
   taskCompleteSoundVolumeSet: (volume) => ipcRenderer.invoke("task-complete-sound-volume-set", volume),
+  autoStartGet: () => ipcRenderer.invoke("auto-start-get"),
+  autoStartSet: (enabled) => ipcRenderer.invoke("auto-start-set", enabled),
 
   // 패턴 (펫 + 에디터 양쪽에서 사용)
   patternGet: () => ipcRenderer.invoke("pattern-get"),

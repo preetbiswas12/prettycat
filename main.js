@@ -635,6 +635,7 @@ function saveSettings() {
       showReminderButtonOutside,
       catNamePromptShown,
       taskCompleteSoundVolume,
+      autoStartOnBoot,
       petSize: currentPetSize,
       petPosition: currentPetPosition,
       pomodoroFocusMin,
@@ -1930,6 +1931,8 @@ ipcMain.handle("cat-name-prompt-shown", () => {
 });
 ipcMain.handle("task-complete-sound-volume-get", () => taskCompleteSoundVolume);
 ipcMain.handle("task-complete-sound-volume-set", (_evt, volume) => setTaskCompleteSoundVolume(volume));
+ipcMain.handle("auto-start-get", () => ({ enabled: autoStartOnBoot }));
+ipcMain.handle("auto-start-set", (_evt, enabled) => ({ enabled: setAutoStartOnBoot(enabled) }));
 ipcMain.handle("reminders-get", () => reminderList());
 ipcMain.handle("reminder-add", (_evt, payload) => addReminder(payload));
 ipcMain.handle("reminder-update", (_evt, payload) => {
@@ -2190,6 +2193,12 @@ ipcMain.on("show-context-menu", () => {
     {
       label: t("checkForUpdates"),
       enabled: false,
+    },
+    {
+      label: "Start on boot",
+      type: "checkbox",
+      checked: autoStartOnBoot,
+      click: (item) => setAutoStartOnBoot(item.checked),
     },
     { label: t("appMenuQuit"), accelerator: "Cmd+Q", click: () => app.quit() },
   ]);
