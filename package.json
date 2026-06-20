@@ -54,6 +54,7 @@
       "node_modules/ffmpeg-static/**"
     ],
     "win": {
+      "icon": "assets/prettycat-logo.png",
       "target": [
         {
           "target": "nsis",
